@@ -1,0 +1,507 @@
+$schema: Dialog
+
+对话:
+  标题: Pandas 初步（三）
+
+  人物列表:
+    - 姓名: 吴枫  #第一个人物昵称
+      地址: https://res.pandateacher.com/QKNAE4A61668520897794.jpg
+                #图片可以通过上方工具栏的图片功能上传
+  
+  大纲列表:
+    # - 标题: Pandas 初步（三）
+    #   等级: 1
+    - 标题: 总体信息
+      等级: 2
+    - 标题: 总体信息，求和与计数
+      等级: 3
+    - 标题: 独立值
+      等级: 3
+    - 标题: 预览 DataFrame 的数据
+      等级: 3
+    - 标题: 习题
+      等级: 3
+    - 标题: 空缺数据处理
+      等级: 2
+    - 标题: 找出空缺数据
+      等级: 3
+    - 标题: 筛去/补全空数据
+      等级: 3
+    - 标题: 基本统计
+      等级: 2
+    - 标题: 极值、平均值和众数
+      等级: 3
+    - 标题: 中位数和分位数
+      等级: 3
+    - 标题: 方差与标准差
+      等级: 3
+    - 标题: 习题
+      等级: 3
+      
+
+  内容:
+    - 大纲:
+        标题: Pandas 初步（三）
+        等级: 1
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 同学你好！我是吴枫。
+          - 我们终于来到了「Pandas 初步」这门课程的最后一部分。在上一节课，我们学习了如何在 Python 中使用 pandas 导入/导出数据；这一节课，我们来学习 pandas 内置的数据分析相关功能。
+
+    - 大纲:
+        标题: 总体信息
+        等级: 2
+
+    - 大纲:
+        标题: 总体信息，求和与计数
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - pandas 提供了用于显示某个数据集的基本信息的`.info()` 方法。这个方法会提供整个数据集中的数据个数、每一列的数据类型和非空值的个数等信息。例如，假设我在 python 内已经加载了一个数据集到变量 `wine` 内，那么 `wine.info()` 将会显示出这些信息，就像这样：
+          - |
+            ```
+            # 在 python 的 REPL 下：
+            >>> import pandas as pd
+            >>> wine = pd.read_csv('wine_with_nan.csv')
+            >>> wine.info()
+            <class 'pandas.core.frame.DataFrame'>
+            RangeIndex: 456 entries, 0 to 455
+            Data columns (total 13 columns):
+             #   Column                Non-Null Count  Dtype
+            ---  ------                --------------  -----
+             0   Unnamed: 0            456 non-null    int64
+             1   fixed acidity         456 non-null    float64
+             2   volatile acidity      454 non-null    float64
+             3   citric acid           454 non-null    float64
+             4   residual sugar        456 non-null    float64
+             5   free sulfur dioxide   456 non-null    float64
+             6   total sulfur dioxide  456 non-null    float64
+             7   density               456 non-null    float64
+             8   pH                    456 non-null    float64
+             9   sulphates             456 non-null    float64
+             10  alcohol               455 non-null    float64
+             11  quality               454 non-null    float64
+             12  Id                    456 non-null    int64
+            dtypes: float64(11), int64(2)
+            memory usage: 46.4 KB
+            ```
+          - 如果只是需要某个数据集的大小，可以直接用我们已经熟知的 `len` 函数，就像这样：
+          - |
+            ```
+            >>> len(wine)
+            456
+            ```
+          - "`.info()` 方法只会显示信息，它本身不会返回任何东西："
+          - |
+            ```
+            >>> type(wine.info())
+            <class 'pandas.core.frame.DataFrame'>
+            RangeIndex: 456 entries, 0 to 455
+            Data columns (total 13 columns):
+             #   Column                Non-Null Count  Dtype
+            ---  ------                --------------  -----
+             0   Unnamed: 0            456 non-null    int64
+             1   fixed acidity         456 non-null    float64
+             2   volatile acidity      454 non-null    float64
+             3   citric acid           454 non-null    float64
+             4   residual sugar        456 non-null    float64
+             5   free sulfur dioxide   456 non-null    float64
+             6   total sulfur dioxide  456 non-null    float64
+             7   density               456 non-null    float64
+             8   pH                    456 non-null    float64
+             9   sulphates             456 non-null    float64
+             10  alcohol               455 non-null    float64
+             11  quality               454 non-null    float64
+             12  Id                    456 non-null    int64
+            dtypes: float64(11), int64(2)
+            memory usage: 46.4 KB
+            <class 'NoneType'>
+            ```
+
+            可以看到最后这里 `type` 函数返回的结果是 `<class 'NoneType'>`，说明 `.info()` 方法的返回值是一个 `None`。
+          - 那么，如果需要返回每一列的非空数据的个数呢？pandas 为此提供了 `.count()` 方法：
+          - |
+            ```
+            >>> wine.count()
+            Unnamed: 0              456
+            fixed acidity           456
+            volatile acidity        454
+            citric acid             454
+            residual sugar          456
+            free sulfur dioxide     456
+            total sulfur dioxide    456
+            density                 456
+            pH                      456
+            sulphates               456
+            alcohol                 455
+            quality                 454
+            Id                      456
+            dtype: int64
+            >>> type(wine.count())
+            <class 'pandas.core.series.Series'>
+            ```
+
+            我们可以用 `.count()[列名]` 的方式获取某一列的非空数据的个数。`
+          - 如果需要获得某一列数值的和，可以使用 `.sum()` 方法，就像这样：
+          - |
+            ```
+            >>> wine.sum()
+            Unnamed: 0              103740.000
+            fixed acidity             4083.500
+            volatile acidity           239.690
+            citric acid                144.840
+            residual sugar            1214.650
+            free sulfur dioxide       6738.500
+            total sulfur dioxide     22636.000
+            density                    454.923
+            pH                        1496.830
+            sulphates                  313.520
+            alcohol                   4628.600
+            quality                   2548.000
+            Id                      146676.000
+            dtype: float64
+            >>> wine['quality'].sum()
+            2548.0
+            ```
+
+    - 大纲:
+        标题: 独立值
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 有时我们会需要获取某个数据集中某一列的所有出现过的值；我们不能直接用 `dataframe[列名]` 的方式获取，因为不能保证不会出现重复。pandas 提供了 `.unique()` 方法用于获取单个列的独立值，就像这样：
+    - 沙盒:
+        代码: |
+          import pandas as pd 
+
+          dataset = {
+              'country' : ['Thailand', 'Philippines', 'Monaco', 'Malta', 'Sweden', 'Paraguay', 'Brazil', 'Thailand'],
+              'continent' : ['Asia', 'Asia', 'Europe', 'Europe', 'Europe', 'South America', 'South America', 'Asia'],
+              'city': ['Bangkok', 'Manila', 'Monaco', 'Valletta', 'Stockholm', 'Asuncion', 'Rio de Janeiro', 'Chiang Mai']
+          }
+
+          countries = pd.DataFrame(dataset)
+          print(countries)
+          # 问：这个数据集提到了哪几个国家？
+          print(countries['country'].unique())
+          # 问：这个数据集提到了哪几个洲？
+          print(countries['continent'].unique())
+
+    - 大纲:
+        标题: 预览 DataFrame 的数据 
+        等级: 3
+    - 发言:
+        谁: 吴枫
+        说:
+          - 我们到现在为止接触到的数据集都相对来说比较小，这些数据集可以直接用记事本或者 Excel 打开，但是有时有些数据集的数据量会大到不那么适合直接浏览或者进行分析的地步；pandas 为此提供了如下的几个方法让我们能够只拿出「一部分」的数据：
+          - |
+            + `.head()` 方法来获取某个 DataFrame 的开头
+            + `.tail()` 方法来获取某个 DataFrame 的结尾
+            + `.sample()` 方法来对某个 DataFrame 中的数据进行随机取样
+          - 这些方法可以带一个数字表示所获取/取样的数据的条数，例如 `.sample(10)` 会随机取样 10 条数据。不带数字时会默认获取/取样 5 条数据。
+          - 接下来我们来具体看一下它们的效果。
+
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+            文件名: wine.csv
+          # - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
+          #   文件名: unicorns.xlsx
+        代码: |
+          import pandas as pd
+
+          wine = pd.read_csv('wine.csv')
+
+          print(wine.head(10))    # 输出 wine 的前 10 条数据
+          print(wine.tail(20))    # 输出 wine 的后 20 条数据
+          print(wine.sample(50))  # 从 wine 中随机取样 50 条数据
+
+    - 大纲:
+        标题: 习题
+        等级: 3
+    
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/Pxjxq4FAXdJnx7GWRFAx7.csv
+            文件名: bike_dataset.csv
+
+        代码: |
+          import pandas as pd
+
+          bike = pd.read_csv('bike_dataset.csv')
+          # 这里有一份关于摩托车的数据集。要求：
+          # 1.  输出该数据集的前 20 条数据
+          print(____)
+          # 2.  输出该数据集的后 15 条数据
+          print(____)
+          # 3.  随机抽取该数据集内的 20 条数据
+          print(____)
+
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/OszJ4gmGjBXWQjnWlOdf6.csv
+            文件名: classic_rock_playlist.csv
+
+        代码: |
+          import pandas as pd
+
+          classic_rock_playlist = pd.read_csv('classic_rock_playlist.csv')
+          # 这里有一份关于经典摇滚金曲的数据集。要求:
+          # 1.  输出所有数据集中列出的风格（Genre 一列）
+          print(____)
+          # 2.  求出数据集中所提及的艺术家（Artist 一列）的个数
+    
+
+    - 大纲:
+        标题: 空缺数据处理
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 到现在为止，我们所见过的数据都是“齐齐整整”的，但是现实之中能够采集到的数据并不总是齐整的，时常会出现落在正常范围之外或是空缺的情况，有时也许是因为用于采集的设备出现了短暂故障，有时也许是因为受到环境噪音的干扰……
+          - 空缺数据处理是数据分析前的数据清洗环节中经常会用到的一个操作。这一节我们就来学习如何使用 pandas 完成相关的任务。
+
+    - 大纲:
+        标题: 找出空缺数据
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - pandas 为 DataFrame 提供了 `.isna()` 方法；这个方法会返回一个新的 DataFrame，如果原来的 DataFrame 中的单元格包含空值，那么这个新的 DataFrame 中对应的单元格的值则会是 `True`，否则会是 `False`。有时你也会看到有人使用 `.isnull()`；这两者是一样的，都有相同的功能。
+          - pandas 默认会认定为空值的值包括 `None`, `math.nan` 和 numpy 的 `numpy.NaN` 等非常常见的空值（顺带一提，NaN 是 Not a Number「非数字值」的缩写，一般是用于指示某个位置本应是数字但是却没有得到一个数字）。
+          - 接下来我们就来看一个简单的例子。
+
+    - 沙盒:
+        代码: |
+          import math
+          import pandas as pd
+
+          animals = pd.DataFrame({
+              'name': ['Dolly', None, 'Erin', 'Kelly', None, 'Odie'],
+              'kind': [None, 'Dog', None, 'Cat', 'Parrot', None],
+              'age': [5, 7, math.nan, math.nan, 3, 4]
+          })
+          print(animals)
+          print(animals.isna())
+
+    - 大纲:
+        标题: 筛去/补全空数据
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 在找到空缺数据之后，我们很自然地会有两个不同的选择：试图补上空缺的数据，或者干脆把空缺的数据抛弃；至于选择哪一种做法，那就跟需要达成什么目标有关，要具体问题具体分析。
+          - pandas 为此分别提供了 `.fillna()` 和 `.dropna()` 两个方法，前者使用某个指定的值代替掉原本的 DataFrame 中出现的空值，后者则会将 DataFrame 中带有空值的记录给去掉。下面我们就来看一个简单的例子。
+
+    - 沙盒:
+        代码: |
+          import math
+          import pandas as pd
+
+          animals = pd.DataFrame({
+              'name': ['Dolly', None, 'Erin', 'Kelly', 'Ozzy', 'Odie'],
+              'kind': ['Goldfish', 'Dog', Cat, 'Cat', 'Parrot', None],
+          })
+          print(animals)
+          print(animals.fillna(''))
+          print(animals.dropna())
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 我们可以看到上面 `.fillna` 和 `.dropna` 的不同效果：前者为原本为 None 的单元格补充了空字符串，后者则删去了带有 `None` 的那几行。
+          - 那么接下来，我这里有一个与之相关的任务：
+
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/YtKJ4UqrsL1_ZR7ynYU9N.csv
+            文件名: wine_with_nan.csv
+        刷新目录: 是
+        # 答案：wine_with_nan.dropna()
+        #       wine_cleaned.to_csv('wine_cleaned.csv')
+        代码: |
+          import pandas as pd
+
+          # 事情是这样的……我现在手里有一份关于葡萄酒的数据，里面有一些位置是空的。
+          # 我不能随便填一个值进去，否则这些假的值会干扰之后的分析，所以需要直接把这些空数据去掉。
+          # 任务：将清洗后的数据以 CSV 格式导出到 wine_cleaned.csv
+          wine_with_nan = pd.read_csv('wine_with_nan.csv')
+          wine_cleaned = wine_with_nan.____()
+          wine_cleaned.____(____)
+
+
+    - 大纲:
+        标题: 基本统计
+        等级: 2
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 数据分析任务中时常少不了需要进行统计的场合。接下来我们就来看一下如何使用 pandas 完成这些基本的统计工作。
+
+    - 大纲:
+        标题: 极值、平均值和众数
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 极值和平均值大概是日常生活中用得最多的数值了。pandas 提供了 `.max()`、`.min()` 和 `.mean()` 这三个分别返回最大值、最小值和平均值的方法。`DataFrame` 支持这些方法，就像这样：`
+          - |
+            ```
+            >>> wine_cleaned.max()
+            Unnamed: 0.1            455.0000
+            Unnamed: 0              455.0000
+            fixed acidity            15.6000
+            volatile acidity          1.3300
+            citric acid               1.0000
+            # （以下省略）
+            >>> wine_cleaned.min()
+            Unnamed: 0.1            2.0000
+            Unnamed: 0              2.0000
+            fixed acidity           4.6000
+            volatile acidity        0.1800
+            citric acid             0.0000
+            # （以下省略）
+            >>> wine_cleaned.mean()
+            Unnamed: 0.1            230.366667
+            Unnamed: 0              230.366667
+            fixed acidity             8.972667
+            volatile acidity          0.527844
+            citric acid               0.321067
+            # （以下省略）
+            ```
+          - 当然，单独拿出一列来求这些值也是支持的：
+          - |
+            ```
+            >>> wine_cleaned['citric acid'].max()
+            1.0
+            >>> wine_cleaned['density'].min()
+            0.9912
+            >>> wine_cleaned['alcohol'].mean()
+            10.17933333333333
+            ```
+          - 那么接下来就来实际操作一下：
+    
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
+            文件名: wine_cleaned.csv
+        刷新目录: 是
+        代码: |
+          import pandas as pd
+
+          wine_cleaned = pd.read_csv('wine_cleaned.csv')
+
+          # 假如我想知道这些葡萄酒的酒精度数的范围（alcohol一列），我该怎么做？
+          print(wine_cleaned[____].____)   # 最大值
+          print(wine_cleaned[____].____)   # 最小值
+          print(wine_cleaned[____].____)   # 平均值
+
+          # 假如我想知道这批葡萄酒中最常见的质量（quality一列），我该怎么做？
+          print(wine_cleaned[____].____)
+
+          
+    - 大纲:
+        标题: 中位数和分位数
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - pandas 为 DataFrame 和 Series 提供了获取中位数和分位数的方法。如果你不知道分位数是什么，简单点说，分位数就是将数据分割成几分时的「百分之几」的位点，比如中位数就是二分位数，对应的是 50% 这个位置；四分位数对应的是 25%，50% 和 75% 这三个位置。这两个方法分别是 `.median()` 和 `.quantile()`。
+          - "`.quantile()` 接受一个浮点数作为参数；这个浮点数就是所求的位点的「百分之几」，例如求位于数据中 50% 这个位置的值（即中位数）可以使用 `.quantile(0.5)` 获取；类似地，所有的四分位数可以用 `.quantile(0.25)` `.quantile(0.5)` `.quantile(0.75)` 获取，就像这样："
+          - |
+            ```
+            # wine_cleaned 为先前用 read_csv 加载的一个 DataFrame
+            >>> wine_cleaned['alcohol'].median()
+            9.9
+            # 调用 .quantile() 而不带任何参数时，这个参数默认为 0.5
+            >>> wine_cleaned['alcohol'].quantile()
+            9.9
+            >>> wine_cleaned['alcohol'].quantile(0.5)
+            9.9
+            >>> wine_cleaned['alcohol'].quantile(0.25)
+            9.4
+            >>> wine_cleaned['alcohol'].quantile(0.75)
+            10.7
+            ```
+            
+    - 大纲:
+        标题: 方差与标准差
+        等级: 3
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 方差和标准差作为指示数据变化程度的数值同样也是十分重要且常见的；pandas 为此提供了 `.var()` 和 `.std()` 方法。跟极值和平均数的方法一样，DataFrame 和 Series 都可以用，就像这样：
+          - |
+            ```
+            # wine_cleaned 为先前用 read_csv 加载的一个 DataFrame
+            >>> wine_cleaned.std()
+            Unnamed: 0.1            130.271231
+            Unnamed: 0              130.271231
+            fixed acidity             2.019842
+            volatile acidity          0.177844
+            citric acid               0.212787
+            residual sugar            1.406981
+            free sulfur dioxide       9.830821
+            total sulfur dioxide     33.582186
+            density                   0.001864
+            pH                        0.158985
+            sulphates                 0.201426
+            alcohol                   1.036825
+            quality                   0.820792
+            Id                      183.303518
+            dtype: float64
+            >>> wine_cleaned['alcohol'].std()
+            1.0368250749669292
+            ````
+
+    - 大纲:
+        标题: 习题
+        等级: 3
+
+    - 沙盒:
+        预置文件:
+          - 链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
+            文件名: wine_cleaned.csv
+        代码: |
+          import pandas as pd
+
+          wine_cleaned = pd.read_csv('wine_cleaned.csv')
+
+          # 要求：
+          # 1.  求出该数据集中酒精含量（alcohol 一列）的方差
+          print(____)
+
+          # 2.  求出该数据集中 pH 值（pH 一列）的标准差
+          print(____)
+
+
+    - 发言:
+        谁: 吴枫
+        说:
+          - 终于，Pandas 初步到这里就结束了！恭喜你完成本课程的全部内容！
+          - 那么最后，让我们来回顾一下我们学习过的知识：
+          - |
+            + 使用 pandas 加载/导出数据集；
+            + 对数据集进行基本的增删改查操作；
+            + 使用 pandas 完成基本的数据清洗任务；
+            + 使用 pandas 完成基本的统计分析任务。
+          - 在最后的最后，感谢你为学习付出的努力，我们下次再见。
+    - 撒花:
+    - 完课:
+    - 结束: 
+
+   
