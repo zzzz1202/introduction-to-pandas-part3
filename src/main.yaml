@@ -230,7 +230,7 @@ $schema: Dialog
     
     - 内嵌沙盒:
        类型: pc-normal
-       压缩包链接: https://res.pandateacher.com/Pxjxq4FAXdJnx7GWRFAx7.zip
+       压缩包链接: https://res.pandateacher.com/bike_dataset.zip
        默认文件名: bike_dataset.csv
 
        代码片段: |
@@ -247,7 +247,7 @@ $schema: Dialog
 
     - 内嵌沙盒:
        类型: pc-normal
-       压缩包链接: https://res.pandateacher.com/OszJ4gmGjBXWQjnWlOdf6.zip
+       压缩包链接: https://res.pandateacher.com/classic_rock_playlist.zip
        默认文件名: classic_rock_playlist.csv
 
        代码片段: |
@@ -327,8 +327,8 @@ $schema: Dialog
 
     - 内嵌沙盒:
        类型: pc-normal
-       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/YtKJ4UqrsL1_ZR7ynYU9N.csv
-            #文件名: wine_with_nan.csv
+       压缩包链接: https://res.pandateacher.com/wine_with_nan.zip
+       默认文件名: wine_with_nan.csv
        #刷新目录: 是
         # 答案：wine_with_nan.dropna()
         #       wine_cleaned.to_csv('wine_cleaned.csv')
@@ -398,8 +398,8 @@ $schema: Dialog
     
     - 内嵌沙盒:
        类型: pc-normal
-       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
-            #文件名: wine_cleaned.csv
+       压缩包链接: https://res.pandateacher.com/wine_cleaned.zip
+       默认文件名: wine_cleaned.csv
         #刷新目录: 是
        代码片段: |
           import pandas as pd
@@ -477,8 +477,8 @@ $schema: Dialog
 
     - 内嵌沙盒:
        类型: pc-normal
-       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
-     #       文件名: wine_cleaned.csv
+       压缩包链接: https://res.pandateacher.com/L7XQAOC41681717858461.zip
+       默认文件名: wine_cleaned.csv
        代码片段: |
           import pandas as pd
 
