@@ -176,8 +176,10 @@ $schema: Dialog
         谁: 吴枫
         说:
           - 有时我们会需要获取某个数据集中某一列的所有出现过的值；我们不能直接用 `dataframe[列名]` 的方式获取，因为不能保证不会出现重复。pandas 提供了 `.unique()` 方法用于获取单个列的独立值，就像这样：
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+       类型: pc-normal
+       代码片段: |
+
           import pandas as pd 
 
           dataset = {
@@ -206,15 +208,14 @@ $schema: Dialog
             + `.sample()` 方法来对某个 DataFrame 中的数据进行随机取样
           - 这些方法可以带一个数字表示所获取/取样的数据的条数，例如 `.sample(10)` 会随机取样 10 条数据。不带数字时会默认获取/取样 5 条数据。
           - 接下来我们来具体看一下它们的效果。
-
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
           # - 链接: https://static.cleword.cn/uploads/ab5fa961/9ASv0UQFHP572o0BHn2Il.csv
-            文件名: wine.csv
+       #文件名: wine.csv
           # - 链接: https://static.cleword.cn/uploads/ab5fa961/pxaNxS4UrGmsBaQIjtGxC.xlsx
           #   文件名: unicorns.xlsx
-        代码: |
+       代码片段: |
           import pandas as pd
 
           wine = pd.read_csv('wine.csv')
@@ -227,12 +228,12 @@ $schema: Dialog
         标题: 习题
         等级: 3
     
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/Pxjxq4FAXdJnx7GWRFAx7.csv
-            文件名: bike_dataset.csv
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/Pxjxq4FAXdJnx7GWRFAx7.csv
+            #文件名: bike_dataset.csv
 
-        代码: |
+       代码片段: |
           import pandas as pd
 
           bike = pd.read_csv('bike_dataset.csv')
@@ -244,12 +245,12 @@ $schema: Dialog
           # 3.  随机抽取该数据集内的 20 条数据
           print(____)
 
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/OszJ4gmGjBXWQjnWlOdf6.csv
-            文件名: classic_rock_playlist.csv
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/OszJ4gmGjBXWQjnWlOdf6.csv
+          #  文件名: classic_rock_playlist.csv
 
-        代码: |
+       代码片段: |
           import pandas as pd
 
           classic_rock_playlist = pd.read_csv('classic_rock_playlist.csv')
@@ -280,8 +281,9 @@ $schema: Dialog
           - pandas 默认会认定为空值的值包括 `None`, `math.nan` 和 numpy 的 `numpy.NaN` 等非常常见的空值（顺带一提，NaN 是 Not a Number「非数字值」的缩写，一般是用于指示某个位置本应是数字但是却没有得到一个数字）。
           - 接下来我们就来看一个简单的例子。
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+       类型: pc-normal
+       代码片段: |
           import math
           import pandas as pd
 
@@ -303,8 +305,9 @@ $schema: Dialog
           - 在找到空缺数据之后，我们很自然地会有两个不同的选择：试图补上空缺的数据，或者干脆把空缺的数据抛弃；至于选择哪一种做法，那就跟需要达成什么目标有关，要具体问题具体分析。
           - pandas 为此分别提供了 `.fillna()` 和 `.dropna()` 两个方法，前者使用某个指定的值代替掉原本的 DataFrame 中出现的空值，后者则会将 DataFrame 中带有空值的记录给去掉。下面我们就来看一个简单的例子。
 
-    - 沙盒:
-        代码: |
+    - 内嵌沙盒:
+       类型: pc-normal
+       代码片段: |
           import math
           import pandas as pd
 
@@ -322,14 +325,14 @@ $schema: Dialog
           - 我们可以看到上面 `.fillna` 和 `.dropna` 的不同效果：前者为原本为 None 的单元格补充了空字符串，后者则删去了带有 `None` 的那几行。
           - 那么接下来，我这里有一个与之相关的任务：
 
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/YtKJ4UqrsL1_ZR7ynYU9N.csv
-            文件名: wine_with_nan.csv
-        刷新目录: 是
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/YtKJ4UqrsL1_ZR7ynYU9N.csv
+            #文件名: wine_with_nan.csv
+       #刷新目录: 是
         # 答案：wine_with_nan.dropna()
         #       wine_cleaned.to_csv('wine_cleaned.csv')
-        代码: |
+       代码片段: |
           import pandas as pd
 
           # 事情是这样的……我现在手里有一份关于葡萄酒的数据，里面有一些位置是空的。
@@ -393,12 +396,12 @@ $schema: Dialog
             ```
           - 那么接下来就来实际操作一下：
     
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
-            文件名: wine_cleaned.csv
-        刷新目录: 是
-        代码: |
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
+            #文件名: wine_cleaned.csv
+        #刷新目录: 是
+       代码片段: |
           import pandas as pd
 
           wine_cleaned = pd.read_csv('wine_cleaned.csv')
@@ -472,11 +475,11 @@ $schema: Dialog
         标题: 习题
         等级: 3
 
-    - 沙盒:
-        预置文件:
-          - 链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
-            文件名: wine_cleaned.csv
-        代码: |
+    - 内嵌沙盒:
+       类型: pc-normal
+       压缩包链接: https://static.cleword.cn/uploads/ab5fa961/auFnCYk7i-PVIYBoipuPP.csv
+     #       文件名: wine_cleaned.csv
+       代码片段: |
           import pandas as pd
 
           wine_cleaned = pd.read_csv('wine_cleaned.csv')
